@@ -1,0 +1,20 @@
+<!doctype html><html lang="ja"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>VR Browser</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+canvas{position:fixed;display:block;cursor:none;touch-action:none}
+/* 文字入力の受け口。画面には出さない（IME の候補窓が出る位置は左目側の左上あたり） */
+#kb,#url{position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;border:0;padding:0;margin:0;resize:none;font-size:16px;caret-color:transparent;color:transparent;background:transparent}
+#t{position:fixed;right:8px;bottom:8px;z-index:9;padding:6px 10px;font:12px sans-serif;color:#fff;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);border-radius:6px;opacity:.6}
+#t:hover{opacity:1}
+</style></head><body>
+<!-- ページは左目側の canvas に 1 回だけ描き、右目側はそのコピー -->
+<canvas id="L"></canvas><canvas id="R"></canvas>
+<textarea id="kb" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"></textarea>
+<input id="url" type="text" inputmode="url" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false">
+<button id="t" type="button"></button>
+<script src="vr.js"></script>
+</body></html>
